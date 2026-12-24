@@ -1,0 +1,120 @@
+                                                                                                                                                    Rúbrica Evaluación Examen Final
+                                                                                                                                                   Programación Orientada a Objetos
+
+
+
+
+                                                                      Rúbrica Evaluación Examen Final
+
+                                                          DESCRIPCIÓN DE LOS NIVELES DE DESEMPEÑO
+Nivel                                                     Bajo             Medio               Alto                                                                          Sobresaliente
+Descripción                                                                         Demuestra un dominio                      Demuestra     un     buen
+                                         Demuestra un dominio                                                                                                       Demuestra un dominio
+                                                                                    básico del indicador. Su                  dominio del indicador. Su
+                                         limitado del indicador. Su                                                                                                 excepcional del indicador.
+                                                                                    desempeño             es                  desempeño es preciso,
+                                         desempeño es impreciso,                                                                                                    Su desempeño es preciso,
+                                                                                    parcialmente preciso y                    completo y generalmente
+                                         incompleto e inconsistente.                                                                                                completo y consistente.
+                                                                                    completo.                                 consistente.
+
+
+
+                                                                                                       Niveles de desempeño
+       INDICADOR
+                                             Bajo                                  Medio                               Alto                                               Sobresaliente
+Identifica correctamente      No reconoce qué es una excepción      Reconoce         parcialmente      las Identifica correctamente las excepciones y Explica con claridad y precisión la naturaleza de las
+lo que es una “Exception”     ni distingue entre errores.           excepciones y puede diferenciarlas de las distingue de errores lógicos y excepciones y sus diferencias con otros errores,
+y su diferencia con otros                                           algunos errores.                       sintácticos.                               incluyendo ejemplos.
+tipos de errores
+                                          0 puntos                               6.6 puntos                                   8.8 puntos                                      11 puntos
+Diferencia los problemas                                                                                       Diferencia la mayoría de los errores de
+del código en “lógicos” y     No logra diferenciar errores          Puede diferenciar algunos errores,                                                    Identifica todos los errores correctamente y
+                                                                                                               manera correcta y los clasifica
+“sintácticos”                 lógicos de sintácticos.               pero con confusiones ocasionales.                                                     proporciona ejemplos claros de cada tipo.
+                                                                                                               adecuadamente.
+
+                                          0 puntos                               6.6 puntos                                   8.8 puntos                                      11 puntos
+Emplea el uso de bloques                                            Utiliza bloques Try/Catch de manera        Implementa bloques Try/Catch               Implementa bloques Try/Catch/Finally de manera
+                              No utiliza bloques
+Try/Catch/Finally para                                              básica, sin cubrir todas las excepciones   correctamente y maneja la mayoría de las   completa y robusta, manejando múltiples
+                              Try/Catch/Finally.
+capturar una “Exception”                                            posibles.                                  excepciones.                               escenarios y excepciones.
+
+                                          0 puntos                               6.6 puntos                                   8.8 puntos                                      11 puntos
+Ordena el programa en         El código está desorganizado y se     Divide el programa en algunos
+                                                                                                                                                          El programa está diseñado de forma modular y
+distintos métodos y clases    limita a una sola clase o un          métodos o clases, pero la organización     El programa está bien estructurado en
+                                                                                                                                                          coherente, con clases y métodos que cumplen una
+que cumplen una tarea         método main extenso. Las              es inconsistente y las                     múltiples clases y métodos, donde cada
+                                                                                                                                                          sola responsabilidad de manera óptima, mejorando
+específica.                   funcionalidades no están              responsabilidades no están bien            uno tiene una tarea clara y única.
+                                                                                                                                                          la legibilidad y mantenimiento del código.
+                              encapsuladas.                         definidas.
+
+                                          0 puntos                               6.6 puntos                                   8.8 puntos                                      11 puntos
+Experimenta el uso de                                                Usa algunas clases de la biblioteca                                                   Demuestra un uso avanzado de múltiples clases
+                                                                                                                Utiliza e importa varias clases de la
+clases propias del lenguaje    No utiliza clases de la biblioteca    estándar (ej. Scanner), pero tiene                                                    de la biblioteca estándar de Java, importando los
+                                                                                                                biblioteca estándar para tareas comunes
+a través de la importación     estándar de Java o las usa de         dificultades para importar o utilizar                                                 objetos necesarios y aplicándolos eficientemente
+                                                                                                                como la entrada de datos o la
+de objetos.                    manera incorrecta.                    clases más complejas como las de                                                      para resolver problemas específicos de manera
+                                                                                                                manipulación de cadenas.
+                                                                     manejo de fechas.                                                                     elegante.
+                                                                                                                                                   Rúbrica Evaluación Examen Final
+                                                                                                                                                  Programación Orientada a Objetos
+
+
+                                          0 puntos                               6.6 puntos                                   8.8 puntos                                        11 puntos
+Clasifica el código que                                            Identifica algunas oportunidades de
+                             Hay código duplicado a lo largo del                                                                                            Identifica y refactoriza proactivamente el código
+  puede ser reutilizado y lo                                       reutilización, pero la refactorización es Clasifica correctamente el código reutilizable
+                             programa, sin intentos de                                                                                                      reutilizable en componentes modulares y bien
+  refactoriza con ese                                              limitada o incorrecta, lo que podría      y lo refactoriza en métodos o funciones,
+                             refactorización o creación de                                                                                                  diseñados, lo que contribuye a un código limpio y
+  propósito.                                                       generar errores o duplicación parcial de eliminando la duplicación en gran medida.
+                             métodos reutilizables.                                                                                                         altamente mantenible.
+                                                                   código.
+                                          0 puntos                               6.6 puntos                                   8.8 puntos                                        11 puntos
+  Distingue correctamente                                        Distingue entre atributos y métodos,       Distingue y define correctamente los           Aplica el principio de abstracción de manera
+                            Mezcla las responsabilidades de los
+  los atributos y métodos                                        pero la abstracción de los objetos es      atributos (propiedades) y métodos              completa, creando objetos con un conjunto de
+                            atributos y métodos, o los define de
+  de un objeto aplicando el                                      superficial y no representa                (comportamientos) de un objeto, aplicando      atributos y métodos bien definidos que encapsulan la
+                            manera incorrecta dentro de una
+  principio de abstracción.                                      adecuadamente las entidades del            el principio de abstracción para representar   lógica interna y exponen solo la funcionalidad
+                            clase.
+                                                                 problema.                                  el mundo real.                                 necesaria.
+
+                                          0 puntos                               6.6 puntos                                   8.8 puntos                                        11 puntos
+  Aplica el                                                       Define la mayoría de los atributos como                                               Aplica el encapsulamiento de manera rigurosa,
+                             Los atributos de las clases son                                              Utiliza modificadores de acceso (private,
+  encapsulamiento como                                            privados, pero no utiliza o no                                                        utilizando modificadores de acceso de forma
+                             públicos, lo que permite un acceso y                                         public) para encapsular los atributos de la
+  mecanismo que permite                                           comprende la necesidad de usar                                                        estratégica para proteger los datos, validar la
+                             manipulación incontrolada desde                                              clase, protegiendo los datos y controlando el
+  establecer distintos                                            métodos de acceso (getters y setters)                                                 información de entrada y mantener la integridad del
+                             fuera de la clase.                                                           acceso a través de métodos públicos.
+  niveles de acceso dentro                                        para manipularlos.                                                                    estado del objeto.
+  de una clase.
+                                          0 puntos                               6.6 puntos                                   8.8 puntos                                        11 puntos
+  Describe el uso de                                               Utiliza el modificador public en las                                               Describe y aplica con un conocimiento profundo el
+                             No utiliza modificadores de clase o                                         Describe y utiliza correctamente
+  modificadores de clase.                                          clases, pero no demuestra la                                                       uso de modificadores de clase, como public, abstract
+                             los usa de forma incorrecta, lo que                                         modificadores de clase como public y final,
+                                                                   comprensión de otros modificadores de                                              o final, seleccionando el modificador más apropiado
+                             provoca errores de compilación o                                            entendiendo su propósito para el acceso y la
+                                                                   clase o sus implicaciones en la                                                    para cada clase según su rol y el diseño general del
+                             de acceso.                                                                  herencia.
+                                                                   arquitectura.                                                                      sistema.
+                                          0 puntos                              7.2 puntos                                    9.6 puntos                                        12 puntos
+         TOTALES                          0 PUNTOS                               60 PUNTOS                                   80 PUNTOS                                          100 PUNTOS
+                                          Rúbrica Evaluación Examen Final
+                                         Programación Orientada a Objetos
+
+
+
+
+Escala de notas según puntaje obtenido
+

@@ -1,0 +1,175 @@
+                                                                             Evaluación Examen Final
+                                                                   Programación Orientada a Objetos
+
+
+
+
+Evaluación Examen Final
+Resultado e Indicadores de evaluación por evaluar
+             Resultados de aprendizajes                               Indicadores de logro
+ Identifica de forma básica el manejo de                  -   Identifica correctamente lo que es una
+ excepciones en una aplicación permitiendo                    “Exception” y su diferencia con otros tipos
+ que esta no finalice de forma abrupta                        de errores.
+ generando un flujo de recuperación al                    -   Diferencia los problemas del código en
+ momento de encontrarse con errores.                          “lógicos” y “sintácticos”.
+                                                          -   Emplea el uso de bloques Try/Catch/Finally
+                                                              para capturar una “Exception”.
+
+ Categoriza de forma básica las funcionalidades de
+ una clase y del programa en general, permitiendo         -   Ordena el programa en distintos métodos y
+                                                              clases que cumplen una tarea específica.
+ generar una estructura de código distribuida y
+ ordenada de forma lógica                                 -   Experimenta el uso de clases propias del
+                                                              lenguaje a través de la importación de
+                                                              objetos.
+
+                                                          -   Clasifica el código que puede ser reutilizado
+                                                              y lo refactoriza con ese propósito.
+
+Infiere correctamente los atributos y métodos de          -   Distingue correctamente los atributos y
+un objeto utilizando la Abstracción, para luego               métodos de un objeto aplicando el
+determinar qué nivel de Encapsulamiento se debe               principio de abstracción.
+aplicar a sí mismo, permitiendo definir claramente        -   Aplica el encapsulamiento como
+los distintos niveles de acceso a las propiedades del         mecanismo que permite establecer
+objeto, favoreciendo la reutilización de código               distintos niveles de acceso dentro de una
+                                                              clase.
+                                                          -   Describe el uso de modificadores de clase.
+
+
+
+Tiempo: Indicado por el Docente o Plataforma, según sea el caso, en caso de incompatibilidad se aplicará
+las instrucciones del docente.
+
+Puntaje: 100 puntos.
+
+
+Característica de la Evaluación
+    1. Esta es una actividad calificada y es de carácter individual.
+    2. Para conocer cómo serás evaluado, revisa la rúbrica disponible en la plataforma.
+    3. Esta actividad evaluativa implicará la entrega de un producto que deberá cargar a la plataforma.
+                                                                          Evaluación Examen Final
+                                                                Programación Orientada a Objetos
+
+
+ Instrucciones de la evaluación
+                                                  Caso
+
+1. Contexto del caso
+
+El estudiante deberá construir una aplicación en el lenguaje de programación Java que permita
+administrar los colaboradores dentro de una empresa ficticia.
+Se le pide generar un Menú inicial en el que se presenten las siguientes opciones:
+
+ -   Ingresar Colaborador
+ -   Ver Colaborador
+ -   Eliminar Colaborador
+ -   Estado de la Empresa
+ -   Salir
+
+En el punto 1, la aplicación deberá permitir ingresar un colaborador con los siguientes atributos: RUT
+(String), Nombre (String), Género, Fecha de Nacimiento (Date DD-MM-YYYY), Fecha de Ingreso,
+Cargo (String), Departamento (String), Sueldo Base (Int), deberá validar que los campos almacenen
+el tipo de dato correcto, en caso de ingresar un tipo de dato distinto la aplicación deberá indicar
+mediante un error y solicitar nuevamente el dato.
+
+En el punto 2, la aplicación deberá desplegar la información del usuario, con las siguientes
+condiciones:
+
+
+     RUT [Con formato XX.XXX.XXX-X, el formato se debe construir automáticamente, no puede
+     venir con ese formato desde el String inicial]
+     Nombre [Nombre, Apellido_M, Apellido_P]
+     Edad [XX años]
+     Género [Masculino, Femenino u Otro]
+     Cargo [Días que lleva en el cargo – Cargo]
+     Departamento [Departamento al que pertenece]
+     Sueldo Líquido [Base, Gratificación, Colación, Locomoción, Salud, AFP]
+
+
+El sueldo líquido está compuesto por el Sueldo Base + $75.000 de gratificación + $20.000 bono
+colación + $35.000 bono locomoción – 7% Descuento Salud – 10% Descuento AFP.
+En el punto 3, la aplicación deberá “desactivar” al colaborador, no eliminarlo de la lista.
+En el punto 4, la aplicación deberá desplegar el listado de colabores activos seguido de los
+colaboradores inactivos en el siguiente formato:
+                                                                         Evaluación Examen Final
+                                                               Programación Orientada a Objetos
+
+[Colaboradores Activos]
+Juanito, 24, Ejecutivo de Ventas
+Amelia, 36, Directora de Marketing
+Marcelo, 18, Asistente Administrativo
+Camila, 26, Soporte Técnico
+[Colaboradores Inactivos]
+Pablo, 29, Gerente General
+Natalia, 35, Profesional Administrativo
+
+
+En el punto 5, la aplicación deberá terminar.
+    Consideraciones
+    •       La aplicación debe manejar toda la información en tiempo de ejecución, no se requiere
+    el uso de ficheros, bases de datos, ni otro tipo de estructura externa.
+    •       Puede utilizar librerías de Java para la manipulación de Cadenas, Fechas y otros.
+    •      Debe implementar control de excepciones para prevenir que la aplicación termine de
+    forma abrupta.
+    •       La aplicación sólo puede terminar cuando el usuario elija la opción 5.
+
+
+
+2. Indicadores de Evaluación que se deben resolver:
+Indicador 1: Identifica correctamente lo que es una “Exception” y su diferencia con otros tipos de
+errores.
+Requerimiento: La prueba exige "implementar control de excepciones para prevenir que la aplicación
+termine de forma abrupta", lo que requiere reconocer y tratar las excepciones como un tipo de error
+manejable.
+
+Indicador 2: Diferencia los problemas del código en “lógicos” y “sintácticos”.
+Requerimiento: El cálculo del sueldo líquido y la validación de datos implican evitar errores lógicos
+(cálculo incorrecto) y la estructura del código en sí previene errores sintácticos.
+
+Indicador 3: Emplea el uso de bloques Try/Catch/Finally para capturar una “Exception”.
+Requerimiento: La prueba te pide explícitamente "implementar control de excepciones", y la forma
+estándar de hacerlo en Java es con los bloques try/catch, especialmente al validar los tipos de datos
+de entrada.
+
+Indicador 4: Ordena el programa en distintos métodos y clases que cumplen una tarea específica.
+Requerimiento: Para gestionar el menú (Ingresar, Ver, Eliminar, etc.), es necesario estructurar el
+código en métodos y una clase Colaborador, lo que demuestra la modularidad y el cumplimiento de
+este indicador.
+                                                                         Evaluación Examen Final
+                                                                 Programación Orientada a Objetos
+
+Indicador 5: Experimenta el uso de clases propias del lenguaje a través de la importación de objetos.
+Requerimiento: Para la manipulación de fechas (Fecha de Nacimiento, Fecha de Ingreso) y la entrada
+de datos del usuario, es indispensable importar y utilizar clases de la biblioteca estándar de Java,
+como java.util.Scanner o java.time.LocalDate.
+
+Indicador 6: Clasifica el código que puede ser reutilizado y lo refactoriza con ese propósito.
+Requerimiento: Tareas como la validación de datos o la impresión de la lista de colaboradores se
+repiten. Refactorizar este código en métodos reutilizables es la mejor práctica para cumplir este
+indicador.
+
+Indicador 7: Distingue correctamente los atributos y métodos de un objeto aplicando el principio de
+abstracción.
+Requerimiento: La creación de una clase Colaborador con sus atributos (RUT, Nombre, Sueldo) y sus
+métodos (como el cálculo del sueldo líquido o la conversión del RUT) es la aplicación directa del
+principio de abstracción.
+
+Indicador 8: Aplica el encapsulamiento como mecanismo que permite establecer distintos niveles de
+acceso dentro de una clase.
+Requerimiento: Los atributos de la clase Colaborador deben ser declarados como private y ser
+accedidos a través de métodos public (getters y setters), lo que demuestra el uso de encapsulamiento
+para proteger la información.
+
+Indicador 9: Describe el uso de modificadores de clase.
+Requerimiento: La clase Colaborador y la clase principal del programa deberán ser declaradas con el
+modificador public para que puedan interactuar, lo que demuestra tu comprensión de estos
+modificadores.
+
+Formato y Condiciones de Entrega General
+
+1.   Desarrollo de los ítems temáticos o instrucciones de la tarea.
+
+2.   Carpeta del proyecto Java en formato comprimido *.rar, *.zip o *.7zip.
+
+3.   El nombre para dar al archivo es el siguiente: ExamenFinal.Apellido.Nombre
+
