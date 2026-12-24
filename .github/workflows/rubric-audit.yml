@@ -1,0 +1,49 @@
+name: Temporary rubric document extraction
+
+on:
+  push:
+    branches: [audit/rubric-review]
+    paths:
+      - ".github/workflows/rubric-audit.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/rubric-review
+      - name: Install PDF utilities
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+      - name: Extract text and render every source page
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p audit-output
+          shopt -s nullglob
+          pdfs=( *.pdf )
+          if [ ${#pdfs[@]} -eq 0 ]; then
+            echo "No PDF files found" >&2
+            exit 1
+          fi
+          for pdf in "${pdfs[@]}"; do
+            base="${pdf%.pdf}"
+            safe="$(printf '%s' "$base" | tr ' /' '__')"
+            pdftotext -layout "$pdf" "audit-output/$safe.txt"
+            mkdir -p "audit-output/$safe"
+            pdftoppm -png -r 110 "$pdf" "audit-output/$safe/page"
+            echo "===== $pdf ====="
+            cat "audit-output/$safe.txt"
+          done
+      - name: Commit temporary audit output to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audit-output
+          git commit -m "Temporary PDF text and page renders for rubric audit"
+          git push origin HEAD:audit/rubric-review
