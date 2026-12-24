@@ -48,6 +48,7 @@ class MenuConsolaTest {
         assertTrue(resultado.contains("TOTAL LÍQUIDO: $960000"));
         assertTrue(resultado.contains("[Colaboradores Activos]"));
         assertTrue(resultado.contains("[Colaboradores Inactivos]"));
+        assertTrue(resultado.contains("Ana, 36, Analista"));
         assertTrue(resultado.contains("Colaborador desactivado"));
         assertTrue(resultado.contains("Saliendo de la aplicación."));
         assertEquals(1, empresa.getColaboradoresInactivos().size());
