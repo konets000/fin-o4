@@ -204,9 +204,9 @@ public final class MenuConsola {
 
     private String leerRut() {
         while (true) {
-            String entradaRut = leerLinea("RUT (con o sin puntos y guion): ");
+            String entradaRut = leerLinea("RUT (sin puntos ni guion, con dígito verificador): ");
             try {
-                return ValidadorRut.formatear(entradaRut);
+                return ValidadorRut.normalizar(entradaRut);
             } catch (ExcepcionNegocio excepcion) {
                 salida.println(excepcion.getMessage() + " Intente nuevamente.");
             }

@@ -3,35 +3,30 @@ package cl.empresa.gestion.validacion;
 import cl.empresa.gestion.excepciones.DatoInvalidoException;
 import java.util.Locale;
 
-/** Normaliza, valida el dígito verificador y formatea el RUT chileno. */
+/** Valida un RUT chileno ingresado sin separadores y construye su formato de salida. */
 public final class ValidadorRut {
     private ValidadorRut() {
     }
 
     /**
-     * Acepta, por ejemplo, 123456785, 12.345.678-5 o 12345678-5.
-     * Devuelve la clave sin puntos ni guion y en mayúsculas.
+     * Recibe el RUT como una cadena de dígitos seguida por su dígito verificador,
+     * sin puntos ni guion, por ejemplo: 123456785.
      */
     public static String normalizar(String entrada) {
         if (entrada == null || entrada.isBlank()) {
             throw new DatoInvalidoException("El RUT es obligatorio.");
         }
 
-        String rut = entrada.replace(".", "")
-                .replace("-", "")
-                .replaceAll("\\s+", "")
-                .toUpperCase(Locale.ROOT);
-
+        String rut = entrada.replaceAll("\\s+", "").toUpperCase(Locale.ROOT);
         if (!rut.matches("\\d{6,8}[0-9K]")) {
             throw new DatoInvalidoException(
-                    "RUT inválido. Ingrese los números y el dígito verificador, sin puntos obligatorios."
+                    "RUT inválido. Ingrese números y dígito verificador, sin puntos ni guion."
             );
         }
 
         String cuerpo = rut.substring(0, rut.length() - 1);
         char digitoIngresado = rut.charAt(rut.length() - 1);
         char digitoEsperado = calcularDigitoVerificador(cuerpo);
-
         if (digitoIngresado != digitoEsperado) {
             throw new DatoInvalidoException("El dígito verificador del RUT no es correcto.");
         }

@@ -24,7 +24,7 @@ El menú tiene las cinco opciones exigidas. La aplicación vuelve al menú despu
 ## Funcionalidades del enunciado
 
 1. **Ingresar colaborador:** solicita RUT, nombres, apellido materno, apellido paterno, género, fecha de nacimiento, fecha de ingreso, cargo, departamento y sueldo base. Los campos obligatorios se validan. Ante una entrada numérica o una fecha inválida se explica el error y se vuelve a solicitar el dato.
-2. **Ver colaborador:** busca por RUT y muestra sus datos, edad, género, días desde su fecha de ingreso, cargo, departamento y desglose de sueldo líquido. El RUT se normaliza y se presenta automáticamente como `XX.XXX.XXX-X`; no es necesario ingresarlo con puntos.
+2. **Ver colaborador:** busca por RUT y muestra sus datos, edad, género, días desde su fecha de ingreso, cargo, departamento y desglose de sueldo líquido. El RUT se normaliza y se presenta automáticamente como `XX.XXX.XXX-X`; no debe ingresarse con puntos ni guion.
 3. **Eliminar colaborador:** no borra el objeto. Cambia su estado a inactivo y conserva el registro para el informe de la empresa.
 4. **Estado de la empresa:** imprime primero los colaboradores activos y luego los inactivos, con nombre completo, edad y cargo.
 5. **Salir:** termina el ciclo del menú únicamente cuando se selecciona la opción 5.
@@ -33,7 +33,7 @@ Los registros se guardan en un `LinkedHashMap` durante la ejecución. El orden d
 
 ## Reglas de validación
 
-- RUT chileno: acepta el RUT con o sin puntos y guion, valida el dígito verificador módulo 11 y construye la presentación automáticamente.
+- RUT chileno: se ingresa sin puntos ni guion, valida el dígito verificador módulo 11 y construye la presentación automáticamente.
 - Género: solo admite Masculino, Femenino u Otro.
 - Fechas: utiliza `LocalDate` y análisis estricto en formato `DD-MM-YYYY`; rechaza fechas inexistentes y fechas futuras para nacimiento e ingreso.
 - Sueldo base: debe ser un número entero no negativo.

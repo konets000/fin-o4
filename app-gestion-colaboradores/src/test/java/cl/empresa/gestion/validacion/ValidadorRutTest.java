@@ -6,14 +6,19 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ValidadorRutTest {
     @Test
-    void formateaElRutAutomaticamente() {
+    void construyeElFormatoAutomaticamenteDesdeElRutSinSeparadores() {
         assertEquals("12.345.678-5", ValidadorRut.formatear("123456785"));
-        assertEquals("12.345.678-5", ValidadorRut.formatear("12.345.678-5"));
     }
 
     @Test
     void aceptaDigitoVerificadorK() {
         assertEquals("1.000.005-K", ValidadorRut.formatear("1000005K"));
+    }
+
+    @Test
+    void rechazaUnRutQueYaVieneConPuntosOGuion() {
+        assertThrows(DatoInvalidoException.class, () -> ValidadorRut.normalizar("12.345.678-5"));
+        assertThrows(DatoInvalidoException.class, () -> ValidadorRut.normalizar("12345678-5"));
     }
 
     @Test
