@@ -1,76 +1,86 @@
-# Aplicación de Cuenta Corriente — Evaluación Sumativa U3
+# Examen Final — Gestión de Colaboradores
 
-Proyecto académico de Programación Orientada a Objetos, desarrollado en Java 17 y organizado como un reactor Maven de tres módulos.
+Aplicación de consola en Java 17 para administrar los colaboradores de una empresa ficticia. La información se mantiene únicamente en memoria durante la ejecución, como exige el enunciado: no se utilizan archivos de datos, bases de datos ni servicios externos.
 
-## Módulos
+## Ejecución
 
-- **`excepciones-lib`**: biblioteca reutilizable con `ReglaNegocioException`, `CantidadNegativaException`, `DatoObligatorioException` y `FechaInvalidaException`.
-- **`app-cuenta-corriente`**: aplicación principal, modelo de cuenta, movimientos, validadores, menú de consola y pruebas JUnit.
-- **`ejemplo-consumidor`**: aplicación independiente que demuestra el uso de `excepciones-lib` sin depender de las clases de la cuenta corriente.
+Requisitos: JDK 17 o superior y Apache Maven 3.8 o superior.
 
-Las fuentes están en `src/main/java` y las pruebas en `src/test/java`. Los archivos compilados y los JAR generados no se versionan.
-
-## Requisitos
-
-- JDK 17 o superior.
-- Apache Maven 3.8 o superior.
-
-Comprueba las versiones con `java -version` y `mvn -version`.
-
-## Compilar y probar todo el proyecto
-
-Desde la raíz:
+Desde la raíz del proyecto:
 
 ```bash
 mvn clean verify
 ```
 
-El comando compila los tres módulos en el orden correcto y ejecuta las pruebas automatizadas. La compilación de integración continua ejecuta el mismo comando con Java 17.
-
-## Ejecutar la aplicación principal
-
-Para generar el JAR ejecutable con sus dependencias:
+Para empaquetar y ejecutar la aplicación:
 
 ```bash
-mvn -pl app-cuenta-corriente -am clean package
-java -jar app-cuenta-corriente/target/app-cuenta-corriente-1.0.0.jar
+mvn -pl app-gestion-colaboradores clean package
+java -jar app-gestion-colaboradores/target/gestion-colaboradores-1.0.0.jar
 ```
 
-El programa ejecuta primero sus demostraciones y luego abre el menú interactivo. Para ejecutar únicamente las demostraciones:
+El menú tiene las cinco opciones exigidas. La aplicación vuelve al menú después de cada operación y solo sale al seleccionar la opción **5. Salir**.
 
-```bash
-java -jar app-cuenta-corriente/target/app-cuenta-corriente-1.0.0.jar --demo-only
-```
+## Funcionalidades del enunciado
 
-También se puede ejecutar desde Maven después de instalar los módulos:
+1. **Ingresar colaborador:** solicita RUT, nombres, apellido materno, apellido paterno, género, fecha de nacimiento, fecha de ingreso, cargo, departamento y sueldo base. Los campos obligatorios se validan. Ante una entrada numérica o una fecha inválida se explica el error y se vuelve a solicitar el dato.
+2. **Ver colaborador:** busca por RUT y muestra sus datos, edad, género, días desde su fecha de ingreso, cargo, departamento y desglose de sueldo líquido. El RUT se normaliza y se presenta automáticamente como `XX.XXX.XXX-X`; no es necesario ingresarlo con puntos.
+3. **Eliminar colaborador:** no borra el objeto. Cambia su estado a inactivo y conserva el registro para el informe de la empresa.
+4. **Estado de la empresa:** imprime primero los colaboradores activos y luego los inactivos, con nombre completo, edad y cargo.
+5. **Salir:** termina el ciclo del menú únicamente cuando se selecciona la opción 5.
 
-```bash
-mvn clean install
-mvn -pl app-cuenta-corriente exec:java
-```
+Los registros se guardan en un `LinkedHashMap` durante la ejecución. El orden de ingreso se conserva y los RUT duplicados se rechazan.
 
-## Ejecutar el consumidor de la biblioteca
+## Reglas de validación
 
-```bash
-mvn -pl ejemplo-consumidor -am clean package
-java -jar ejemplo-consumidor/target/ejemplo-consumidor-1.0.0.jar
-```
+- RUT chileno: acepta el RUT con o sin puntos y guion, valida el dígito verificador módulo 11 y construye la presentación automáticamente.
+- Género: solo admite Masculino, Femenino u Otro.
+- Fechas: utiliza `LocalDate` y análisis estricto en formato `DD-MM-YYYY`; rechaza fechas inexistentes y fechas futuras para nacimiento e ingreso.
+- Sueldo base: debe ser un número entero no negativo.
+- Nombre, apellidos, cargo y departamento: son obligatorios.
 
-## Reglas principales implementadas
+## Cálculo del sueldo líquido
 
-- Número de cuenta y titular obligatorios; saldo inicial opcional y, si se omite o recibe `null`, igual a cero.
-- Abonos y cargos negativos rechazados mediante una excepción de negocio.
-- Operaciones con cantidad cero sin alterar el saldo ni agregar movimientos.
-- Los cargos superiores al saldo disponible dejan el saldo en cero y conservan en el historial el importe solicitado.
-- Historial FIFO limitado a los diez movimientos más recientes; el arreglo devuelto por el getter es una copia.
-- Fechas reales en formato estricto `DD/MM/YYYY`.
-- Clases `Abono` y `Cargo` derivadas de `Movimiento`, almacenadas mediante el tipo base y descritas polimórficamente.
-- Excepciones de negocio reutilizadas desde un módulo independiente.
+El desglose sigue la fórmula indicada en el enunciado. Para un sueldo base de $1.000.000:
 
-## Pruebas
+| Concepto | Monto |
+|---|---:|
+| Sueldo base | $1.000.000 |
+| Gratificación | +$75.000 |
+| Colación | +$20.000 |
+| Locomoción | +$35.000 |
+| Salud (7% del sueldo base) | -$70.000 |
+| AFP (10% del sueldo base) | -$100.000 |
+| **Sueldo líquido** | **$960.000** |
 
-Las pruebas JUnit verifican las operaciones, límites del historial, encapsulamiento del arreglo, desbordamiento de saldo y validación estricta de fechas. También se conserva en `Main` una serie de demostraciones explicativas para la evaluación.
+Los porcentajes se calculan sobre el sueldo base, que es la base indicada para ambos descuentos en esta implementación. Los descuentos se redondean al peso más cercano.
 
-## Documentos de la evaluación
+## Organización y programación orientada a objetos
 
-El enunciado y la rúbrica originales se conservan en la raíz del repositorio como referencia.
+- `Persona` es una clase abstracta que concentra nombre, apellidos, género y fecha de nacimiento. Declara el método abstracto `getIdentificador()`.
+- `Colaborador` hereda de `Persona` y agrega RUT, fecha de ingreso, cargo, departamento, sueldo base y estado activo/inactivo. Implementa `getIdentificador()`.
+- `Empresa` administra el conjunto de colaboradores y aplica las operaciones de registro, búsqueda y desactivación.
+- `LiquidacionSueldo` es un `record` inmutable que representa los componentes del cálculo.
+- `Genero` es un `enum` que restringe los valores permitidos.
+- `ValidadorRut` y `ValidadorFecha` concentran validaciones reutilizables.
+- `MenuConsola` administra la interacción y `Main` inicia la aplicación.
+
+### Indicadores de la rúbrica
+
+1. **Exception y otros errores:** las excepciones representan condiciones detectadas durante la ejecución que pueden capturarse y tratarse. Se diferencian de un error sintáctico, que impide compilar, y de uno lógico, donde el programa compila pero produce un resultado incorrecto.
+2. **Errores lógicos y sintácticos:** ejemplo sintáctico: omitir el punto y coma en una instrucción Java; el compilador no permite generar el programa. Ejemplo lógico: calcular el sueldo líquido sumando los descuentos en vez de restarlos; el programa compila, pero entrega un monto incorrecto.
+3. **Try/Catch/Finally:** las lecturas numéricas capturan `NumberFormatException`; los validadores y operaciones de negocio utilizan excepciones específicas; `MenuConsola.ejecutarOperacion` emplea `finally` para cerrar cada flujo de operación y volver al menú.
+4. **Métodos y clases con tareas específicas:** el modelo, la administración de la empresa, las validaciones, el cálculo y la interfaz están separados por responsabilidad.
+5. **Biblioteca estándar de Java:** se importan `Scanner`, `LocalDate`, `DateTimeFormatter`, `ChronoUnit`, `Map`, `LinkedHashMap`, `List`, `BigDecimal`, `RoundingMode`, `Clock` y otras clases.
+6. **Reutilización y refactorización:** la lectura de datos obligatorios, fechas, enteros y RUT se concentra en métodos; las validaciones de RUT y fecha se implementan una sola vez; `Empresa` reutiliza la búsqueda para desactivar registros.
+7. **Abstracción:** `Persona` reúne las características comunes de una persona y `Colaborador` modela los datos y comportamientos propios del trabajador.
+8. **Encapsulamiento:** los atributos son `private`; se exponen mediante getters y setters públicos con validaciones. El estado cambia mediante `desactivar()`, no por manipulación directa del booleano.
+9. **Modificadores:** `public` expone las clases y operaciones necesarias; `private` protege el estado; `protected` limita el constructor de `Persona` a la jerarquía; `abstract` define la base no instanciable `Persona`; `final` evita subclases donde no se requieren; `static` identifica validadores y constantes compartidas; `this` distingue campos de parámetros y `super` inicializa los atributos heredados.
+
+## Pruebas automatizadas
+
+Las pruebas JUnit verifican el formato y dígito verificador del RUT, el análisis estricto de fechas, el cálculo del sueldo, la unicidad de los registros, la desactivación sin eliminación y un flujo completo del menú. Se ejecutan con `mvn clean verify`.
+
+## Entrega
+
+Para la plataforma, comprime la carpeta del proyecto en ZIP, RAR o 7z y utiliza el nombre exigido por el docente: `ExamenFinal.Apellido.Nombre`. Sustituye Apellido y Nombre por los datos correspondientes antes de subirlo.

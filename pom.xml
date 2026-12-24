@@ -3,16 +3,13 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-
-    <groupId>cl.appcuentacorriente</groupId>
-    <artifactId>AppCuentaCorriente-U3</artifactId>
+    <groupId>cl.empresa</groupId>
+    <artifactId>examen-final-colaboradores</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
 
     <modules>
-        <module>excepciones-lib</module>
-        <module>app-cuenta-corriente</module>
-        <module>ejemplo-consumidor</module>
+        <module>app-gestion-colaboradores</module>
     </modules>
 
     <properties>
