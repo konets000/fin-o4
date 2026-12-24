@@ -1,4 +1,0 @@
-cl\appcuentacorriente\excepciones\CantidadNegativaException.class
-cl\appcuentacorriente\excepciones\DatoObligatorioException.class
-cl\appcuentacorriente\excepciones\ReglaNegocioException.class
-cl\appcuentacorriente\excepciones\FechaInvalidaException.class
