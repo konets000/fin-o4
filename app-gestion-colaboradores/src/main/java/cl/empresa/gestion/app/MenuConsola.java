@@ -170,7 +170,7 @@ public final class MenuConsola {
     private void imprimirResumen(Colaborador colaborador) {
         salida.printf(
                 "%s, %d, %s%n",
-                colaborador.getNombreCompleto(),
+                colaborador.getNombres(),
                 colaborador.calcularEdad(fechaActual()),
                 colaborador.getCargo()
         );
