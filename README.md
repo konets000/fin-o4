@@ -26,7 +26,7 @@ El menú tiene las cinco opciones exigidas. La aplicación vuelve al menú despu
 1. **Ingresar colaborador:** solicita RUT, nombres, apellido materno, apellido paterno, género, fecha de nacimiento, fecha de ingreso, cargo, departamento y sueldo base. Los campos obligatorios se validan. Ante una entrada numérica o una fecha inválida se explica el error y se vuelve a solicitar el dato.
 2. **Ver colaborador:** busca por RUT y muestra sus datos, edad, género, días desde su fecha de ingreso, cargo, departamento y desglose de sueldo líquido. El RUT se normaliza y se presenta automáticamente como `XX.XXX.XXX-X`; no debe ingresarse con puntos ni guion.
 3. **Eliminar colaborador:** no borra el objeto. Cambia su estado a inactivo y conserva el registro para el informe de la empresa.
-4. **Estado de la empresa:** imprime primero los colaboradores activos y luego los inactivos, con nombre completo, edad y cargo.
+4. **Estado de la empresa:** imprime primero los colaboradores activos y luego los inactivos, con nombre, edad y cargo, siguiendo el formato del ejemplo del examen.
 5. **Salir:** termina el ciclo del menú únicamente cuando se selecciona la opción 5.
 
 Los registros se guardan en un `LinkedHashMap` durante la ejecución. El orden de ingreso se conserva y los RUT duplicados se rechazan.
