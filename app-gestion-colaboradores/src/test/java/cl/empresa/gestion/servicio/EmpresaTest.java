@@ -23,7 +23,7 @@ class EmpresaTest {
         empresa.registrar(crearColaborador());
 
         assertEquals(1, empresa.getColaboradoresActivos().size());
-        empresa.desactivar("12.345.678-5");
+        empresa.desactivar("123456785");
 
         assertTrue(empresa.getColaboradoresActivos().isEmpty());
         assertEquals(1, empresa.getColaboradoresInactivos().size());
