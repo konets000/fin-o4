@@ -1,5 +1,6 @@
 package cl.empresa.gestion.app;
 
+import cl.empresa.gestion.excepciones.DatoInvalidoException;
 import cl.empresa.gestion.excepciones.ExcepcionNegocio;
 import cl.empresa.gestion.excepciones.FinEntradaException;
 import cl.empresa.gestion.modelo.Colaborador;
@@ -8,12 +9,14 @@ import cl.empresa.gestion.modelo.LiquidacionSueldo;
 import cl.empresa.gestion.servicio.Empresa;
 import cl.empresa.gestion.validacion.ValidadorFecha;
 import cl.empresa.gestion.validacion.ValidadorRut;
+import cl.empresa.gestion.validacion.ValidadorTexto;
 import java.io.PrintStream;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.Scanner;
+import java.util.function.Function;
 
 /** Presenta el menú, recoge datos y comunica los resultados al usuario. */
 public final class MenuConsola {
@@ -64,35 +67,69 @@ public final class MenuConsola {
     }
 
     private int leerOpcion() {
-        while (true) {
-            String texto = leerLinea("Seleccione una opción (1-5): ");
+        return leerHastaValido("Seleccione una opción (1-5): ", texto -> {
+            final int opcion;
             try {
-                int opcion = Integer.parseInt(texto);
-                if (opcion >= 1 && opcion <= 5) {
-                    return opcion;
-                }
-                salida.println("Opción fuera de rango. Seleccione un número entre 1 y 5.");
+                opcion = Integer.parseInt(texto);
             } catch (NumberFormatException excepcion) {
-                salida.println("Entrada inválida. Debe ingresar un número entero.");
+                throw new DatoInvalidoException(
+                        "Entrada inválida. Debe ingresar un número entero.",
+                        excepcion
+                );
+            }
+            if (opcion < 1 || opcion > 5) {
+                throw new DatoInvalidoException(
+                        "Opción fuera de rango. Seleccione un número entre 1 y 5."
+                );
+            }
+            return opcion;
+        });
+    }
+
+    private void ejecutarOperacion(Runnable operacion) {
+        boolean operacionFinalizada = false;
+        try {
+            operacion.run();
+            operacionFinalizada = true;
+        } catch (FinEntradaException excepcion) {
+            throw excepcion;
+        } catch (ExcepcionNegocio excepcion) {
+            salida.println("No se pudo completar la operación: " + excepcion.getMessage());
+            operacionFinalizada = true;
+        } catch (IllegalArgumentException excepcion) {
+            salida.println("Dato inválido: " + excepcion.getMessage());
+            operacionFinalizada = true;
+        } finally {
+            if (operacionFinalizada) {
+                salida.println("Operación finalizada.");
             }
         }
     }
 
-    private void ejecutarOperacion(Runnable operacion) {
-        try {
-            operacion.run();
-        } catch (ExcepcionNegocio excepcion) {
-            salida.println("No se pudo completar la operación: " + excepcion.getMessage());
-        } catch (IllegalArgumentException excepcion) {
-            salida.println("Dato inválido: " + excepcion.getMessage());
-        } finally {
-            salida.println("Operación finalizada.");
+    /** Reutiliza el ciclo de lectura, conversión y reintento para los distintos tipos de datos. */
+    private <T> T leerHastaValido(String mensaje, Function<String, T> conversion) {
+        return leerHastaValido(mensaje, () -> { }, conversion);
+    }
+
+    private <T> T leerHastaValido(
+            String mensaje,
+            Runnable prepararLectura,
+            Function<String, T> conversion
+    ) {
+        while (true) {
+            prepararLectura.run();
+            String texto = leerLinea(mensaje);
+            try {
+                return conversion.apply(texto);
+            } catch (ExcepcionNegocio | IllegalArgumentException excepcion) {
+                salida.println(excepcion.getMessage() + " Intente nuevamente.");
+            }
         }
     }
 
     private void ingresarColaborador() {
         salida.println("\n--- INGRESAR COLABORADOR ---");
-        String rut = leerRut();
+        String rut = leerRutDisponible();
         String nombres = leerTextoObligatorio("Nombre(s): ");
         String apellidoMaterno = leerTextoObligatorio("Apellido materno: ");
         String apellidoPaterno = leerTextoObligatorio("Apellido paterno: ");
@@ -121,12 +158,11 @@ public final class MenuConsola {
     private void desactivarColaborador() {
         salida.println("\n--- ELIMINAR / DESACTIVAR COLABORADOR ---");
         String rut = leerRut();
-        Colaborador colaborador = empresa.buscar(rut);
-        if (!colaborador.isActivo()) {
+        boolean desactivado = empresa.desactivar(rut);
+        if (!desactivado) {
             salida.println("El colaborador ya se encuentra inactivo.");
             return;
         }
-        empresa.desactivar(rut);
         salida.println("Colaborador desactivado. El registro se conserva en la empresa.");
     }
 
@@ -188,87 +224,71 @@ public final class MenuConsola {
     }
 
     private String leerRut() {
-        while (true) {
-            String entradaRut = leerLinea("RUT (sin puntos ni guion, con dígito verificador): ");
-            try {
-                return ValidadorRut.normalizar(entradaRut);
-            } catch (ExcepcionNegocio excepcion) {
-                salida.println(excepcion.getMessage() + " Intente nuevamente.");
-            }
-        }
+        return leerHastaValido(
+                "RUT (sin puntos ni guion, con dígito verificador): ",
+                ValidadorRut::normalizar
+        );
+    }
+
+    /** Solicita un RUT que todavía no esté registrado en la empresa. */
+    private String leerRutDisponible() {
+        return leerHastaValido(
+                "RUT (sin puntos ni guion, con dígito verificador): ",
+                texto -> {
+                    String rut = ValidadorRut.normalizar(texto);
+                    empresa.validarRutDisponible(rut);
+                    return rut;
+                }
+        );
     }
 
     private Genero leerGenero() {
-        while (true) {
-            salida.println("Género: 1. Masculino  2. Femenino  3. Otro");
-            String valor = leerLinea("Seleccione una opción o escriba el género: ");
-            try {
-                return Genero.desdeEntrada(valor);
-            } catch (ExcepcionNegocio excepcion) {
-                salida.println(excepcion.getMessage());
-            }
-        }
-    }
-
-    private LocalDate leerFecha(String mensaje) {
-        while (true) {
-            String texto = leerLinea(mensaje);
-            try {
-                return ValidadorFecha.parsear(texto);
-            } catch (ExcepcionNegocio excepcion) {
-                salida.println(excepcion.getMessage() + " Intente nuevamente.");
-            }
-        }
+        return leerHastaValido(
+                "Seleccione una opción o escriba el género: ",
+                () -> salida.println("Género: 1. Masculino  2. Femenino  3. Otro"),
+                Genero::desdeEntrada
+        );
     }
 
     private LocalDate leerFechaNacimiento(String mensaje) {
-        while (true) {
-            LocalDate fecha = leerFecha(mensaje);
-            try {
-                ValidadorFecha.validarFechaNacimiento(fecha, fechaActual());
-                return fecha;
-            } catch (ExcepcionNegocio excepcion) {
-                salida.println(excepcion.getMessage() + " Intente nuevamente.");
-            }
-        }
+        return leerHastaValido(mensaje, texto -> {
+            LocalDate fecha = ValidadorFecha.parsear(texto);
+            ValidadorFecha.validarFechaNacimiento(fecha, fechaActual());
+            return fecha;
+        });
     }
 
     private LocalDate leerFechaIngreso(String mensaje, LocalDate fechaNacimiento) {
-        while (true) {
-            LocalDate fecha = leerFecha(mensaje);
-            try {
-                ValidadorFecha.validarFechaIngreso(fecha, fechaNacimiento, fechaActual());
-                return fecha;
-            } catch (ExcepcionNegocio excepcion) {
-                salida.println(excepcion.getMessage() + " Intente nuevamente.");
-            }
-        }
+        return leerHastaValido(mensaje, texto -> {
+            LocalDate fecha = ValidadorFecha.parsear(texto);
+            ValidadorFecha.validarFechaIngreso(fecha, fechaNacimiento, fechaActual());
+            return fecha;
+        });
     }
 
     private int leerEnteroNoNegativo(String mensaje) {
-        while (true) {
-            String texto = leerLinea(mensaje);
+        return leerHastaValido(mensaje, texto -> {
+            final int valor;
             try {
-                int valor = Integer.parseInt(texto);
-                if (valor < 0) {
-                    salida.println("El valor no puede ser negativo.");
-                    continue;
-                }
-                return valor;
+                valor = Integer.parseInt(texto);
             } catch (NumberFormatException excepcion) {
-                salida.println("Tipo de dato incorrecto. Ingrese un número entero.");
+                throw new DatoInvalidoException(
+                        "Tipo de dato incorrecto. Ingrese un número entero.",
+                        excepcion
+                );
             }
-        }
+            if (valor < 0) {
+                throw new DatoInvalidoException("El valor no puede ser negativo.");
+            }
+            return valor;
+        });
     }
 
     private String leerTextoObligatorio(String mensaje) {
-        while (true) {
-            String texto = leerLinea(mensaje);
-            if (!texto.isBlank()) {
-                return texto.trim().replaceAll("\\s+", " ");
-            }
-            salida.println("Este campo es obligatorio. Intente nuevamente.");
-        }
+        return leerHastaValido(
+                mensaje,
+                texto -> ValidadorTexto.obligatorio(texto, "Este campo")
+        );
     }
 
     private String leerLinea(String mensaje) {

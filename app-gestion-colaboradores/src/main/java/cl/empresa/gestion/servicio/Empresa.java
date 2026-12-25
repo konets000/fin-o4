@@ -20,12 +20,19 @@ public final class Empresa {
     public void registrar(Colaborador colaborador) {
         Objects.requireNonNull(colaborador, "El colaborador es obligatorio.");
         String rut = colaborador.getRutNormalizado();
-        if (colaboradores.containsKey(rut)) {
+        validarRutDisponible(rut);
+        colaboradores.put(rut, colaborador);
+    }
+
+    /** Comprueba la disponibilidad del RUT antes de completar el formulario de registro. */
+    public void validarRutDisponible(String rut) {
+        String clave = ValidadorRut.normalizar(rut);
+        if (colaboradores.containsKey(clave)) {
             throw new ColaboradorDuplicadoException(
-                    "Ya existe un colaborador registrado con el RUT " + colaborador.getRut() + "."
+                    "Ya existe un colaborador registrado con el RUT "
+                            + ValidadorRut.formatearNormalizado(clave) + "."
             );
         }
-        colaboradores.put(rut, colaborador);
     }
 
     public Colaborador buscar(String rut) {
@@ -37,9 +44,14 @@ public final class Empresa {
         return colaborador;
     }
 
-    /** Desactiva el registro, pero lo conserva en la colección de la empresa. */
-    public void desactivar(String rut) {
-        buscar(rut).desactivar();
+    /** Desactiva el registro sin eliminarlo; devuelve false si ya estaba inactivo. */
+    public boolean desactivar(String rut) {
+        Colaborador colaborador = buscar(rut);
+        if (!colaborador.isActivo()) {
+            return false;
+        }
+        colaborador.desactivar();
+        return true;
     }
 
     public List<Colaborador> getColaboradoresActivos() {

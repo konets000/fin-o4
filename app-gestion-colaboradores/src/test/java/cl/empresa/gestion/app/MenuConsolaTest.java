@@ -1,5 +1,8 @@
 package cl.empresa.gestion.app;
 
+import cl.empresa.gestion.excepciones.FinEntradaException;
+import cl.empresa.gestion.modelo.Colaborador;
+import cl.empresa.gestion.modelo.Genero;
 import cl.empresa.gestion.servicio.Empresa;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -107,4 +110,58 @@ class MenuConsolaTest {
         assertTrue(resultado.contains("Opción fuera de rango"));
         assertTrue(resultado.contains("Saliendo de la aplicación."));
     }
+
+    @Test
+    void rechazaRutDuplicadoAntesDeSolicitarLosDemasDatos() {
+        Empresa empresa = new Empresa();
+        empresa.registrar(new Colaborador(
+                "123456785", "Luis", "Soto", "Pérez", Genero.MASCULINO,
+                java.time.LocalDate.of(1985, 2, 3), java.time.LocalDate.of(2010, 4, 5),
+                "Gerente", "Administración", 1_200_000
+        ));
+        String datos = String.join("\n",
+                "1",
+                "123456785",
+                "111111111",
+                "Ana",
+                "Soto",
+                "Pérez",
+                "2",
+                "01-01-1990",
+                "01-01-2020",
+                "Analista",
+                "Tecnología",
+                "1000000",
+                "5",
+                ""
+        );
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        PrintStream salida = new PrintStream(buffer, true, StandardCharsets.UTF_8);
+        MenuConsola menu = new MenuConsola(
+                new Scanner(datos), salida, empresa,
+                Clock.fixed(Instant.parse("2026-12-24T12:00:00Z"), ZoneOffset.UTC)
+        );
+
+        menu.ejecutar();
+
+        String resultado = buffer.toString(StandardCharsets.UTF_8);
+        assertTrue(resultado.contains("Ya existe un colaborador registrado con el RUT 12.345.678-5."));
+        assertEquals("Ana", empresa.buscar("111111111").getNombres());
+        assertEquals(2, empresa.getCantidadTotal());
+    }
+
+    @Test
+    void finDeEntradaNoAnunciaUnaOperacionComoFinalizada() {
+        String datos = String.join("\n", "1", "123456785", "");
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        PrintStream salida = new PrintStream(buffer, true, StandardCharsets.UTF_8);
+        MenuConsola menu = new MenuConsola(
+                new Scanner(datos), salida, new Empresa(),
+                Clock.fixed(Instant.parse("2026-12-24T12:00:00Z"), ZoneOffset.UTC)
+        );
+
+        assertThrows(FinEntradaException.class, menu::ejecutar);
+        assertFalse(buffer.toString(StandardCharsets.UTF_8).contains("Operación finalizada."));
+    }
+
 }
