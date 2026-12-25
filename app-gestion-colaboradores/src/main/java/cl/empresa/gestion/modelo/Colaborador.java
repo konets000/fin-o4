@@ -1,6 +1,7 @@
 package cl.empresa.gestion.modelo;
 
 import cl.empresa.gestion.excepciones.DatoInvalidoException;
+import cl.empresa.gestion.validacion.ValidadorFecha;
 import cl.empresa.gestion.validacion.ValidadorRut;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -57,13 +58,7 @@ public final class Colaborador extends Persona {
     }
 
     public void setFechaIngreso(LocalDate fechaIngreso) {
-        Objects.requireNonNull(fechaIngreso, "La fecha de ingreso es obligatoria.");
-        if (fechaIngreso.isAfter(LocalDate.now())) {
-            throw new DatoInvalidoException("La fecha de ingreso no puede estar en el futuro.");
-        }
-        if (fechaIngreso.isBefore(getFechaNacimiento())) {
-            throw new DatoInvalidoException("La fecha de ingreso no puede ser anterior al nacimiento.");
-        }
+        ValidadorFecha.validarFechaIngreso(fechaIngreso, getFechaNacimiento(), LocalDate.now());
         this.fechaIngreso = fechaIngreso;
     }
 

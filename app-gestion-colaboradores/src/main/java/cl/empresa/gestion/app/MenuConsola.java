@@ -1,6 +1,7 @@
 package cl.empresa.gestion.app;
 
 import cl.empresa.gestion.excepciones.ExcepcionNegocio;
+import cl.empresa.gestion.excepciones.FinEntradaException;
 import cl.empresa.gestion.modelo.Colaborador;
 import cl.empresa.gestion.modelo.Genero;
 import cl.empresa.gestion.modelo.LiquidacionSueldo;
@@ -96,24 +97,8 @@ public final class MenuConsola {
         String apellidoMaterno = leerTextoObligatorio("Apellido materno: ");
         String apellidoPaterno = leerTextoObligatorio("Apellido paterno: ");
         Genero genero = leerGenero();
-        LocalDate fechaNacimiento = leerFecha("Fecha de nacimiento (DD-MM-YYYY): ");
-        LocalDate fechaIngreso = leerFecha("Fecha de ingreso (DD-MM-YYYY): ");
-
-        if (fechaNacimiento.isAfter(fechaActual())) {
-            throw new cl.empresa.gestion.excepciones.DatoInvalidoException(
-                    "La fecha de nacimiento no puede estar en el futuro."
-            );
-        }
-        if (fechaIngreso.isAfter(fechaActual())) {
-            throw new cl.empresa.gestion.excepciones.DatoInvalidoException(
-                    "La fecha de ingreso no puede estar en el futuro."
-            );
-        }
-        if (fechaIngreso.isBefore(fechaNacimiento)) {
-            throw new cl.empresa.gestion.excepciones.DatoInvalidoException(
-                    "La fecha de ingreso no puede ser anterior a la fecha de nacimiento."
-            );
-        }
+        LocalDate fechaNacimiento = leerFechaNacimiento("Fecha de nacimiento (DD-MM-YYYY): ");
+        LocalDate fechaIngreso = leerFechaIngreso("Fecha de ingreso (DD-MM-YYYY): ", fechaNacimiento);
 
         String cargo = leerTextoObligatorio("Cargo: ");
         String departamento = leerTextoObligatorio("Departamento: ");
@@ -236,6 +221,30 @@ public final class MenuConsola {
         }
     }
 
+    private LocalDate leerFechaNacimiento(String mensaje) {
+        while (true) {
+            LocalDate fecha = leerFecha(mensaje);
+            try {
+                ValidadorFecha.validarFechaNacimiento(fecha, fechaActual());
+                return fecha;
+            } catch (ExcepcionNegocio excepcion) {
+                salida.println(excepcion.getMessage() + " Intente nuevamente.");
+            }
+        }
+    }
+
+    private LocalDate leerFechaIngreso(String mensaje, LocalDate fechaNacimiento) {
+        while (true) {
+            LocalDate fecha = leerFecha(mensaje);
+            try {
+                ValidadorFecha.validarFechaIngreso(fecha, fechaNacimiento, fechaActual());
+                return fecha;
+            } catch (ExcepcionNegocio excepcion) {
+                salida.println(excepcion.getMessage() + " Intente nuevamente.");
+            }
+        }
+    }
+
     private int leerEnteroNoNegativo(String mensaje) {
         while (true) {
             String texto = leerLinea(mensaje);
@@ -266,7 +275,7 @@ public final class MenuConsola {
         salida.print(mensaje);
         salida.flush();
         if (!entrada.hasNextLine()) {
-            throw new IllegalStateException("No hay más datos de entrada disponibles.");
+            throw new FinEntradaException();
         }
         return entrada.nextLine().trim();
     }

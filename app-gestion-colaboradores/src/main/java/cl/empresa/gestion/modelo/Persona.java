@@ -1,6 +1,7 @@
 package cl.empresa.gestion.modelo;
 
 import cl.empresa.gestion.excepciones.DatoInvalidoException;
+import cl.empresa.gestion.validacion.ValidadorFecha;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Objects;
@@ -67,10 +68,7 @@ public abstract class Persona {
     }
 
     public void setFechaNacimiento(LocalDate fechaNacimiento) {
-        Objects.requireNonNull(fechaNacimiento, "La fecha de nacimiento es obligatoria.");
-        if (fechaNacimiento.isAfter(LocalDate.now())) {
-            throw new DatoInvalidoException("La fecha de nacimiento no puede estar en el futuro.");
-        }
+        ValidadorFecha.validarFechaNacimiento(fechaNacimiento, LocalDate.now());
         this.fechaNacimiento = fechaNacimiento;
     }
 

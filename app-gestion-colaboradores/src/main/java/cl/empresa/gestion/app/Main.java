@@ -1,5 +1,6 @@
 package cl.empresa.gestion.app;
 
+import cl.empresa.gestion.excepciones.FinEntradaException;
 import cl.empresa.gestion.servicio.Empresa;
 import java.time.Clock;
 import java.util.Scanner;
@@ -20,6 +21,9 @@ public final class Main {
                     Clock.systemDefaultZone()
             );
             menu.ejecutar();
+        } catch (FinEntradaException excepcion) {
+            System.out.println();
+            System.out.println("Entrada finalizada. Saliendo de la aplicación.");
         } finally {
             scanner.close();
         }
