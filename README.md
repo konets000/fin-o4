@@ -63,12 +63,12 @@ Los porcentajes se calculan sobre el sueldo base, que es la base utilizada por e
 - `LiquidacionSueldo` es un `record` inmutable que representa los componentes del cálculo.
 - `Genero` es un `enum` que restringe los valores permitidos.
 - `ValidadorRut`, `ValidadorFecha` y `ValidadorTexto` concentran validaciones reutilizables de RUT, fechas y textos obligatorios.
-- `MenuConsola` administra la interacción y reutiliza un método genérico de lectura, conversión y reintento; `Main` inicia la aplicación y gestiona el cierre de la entrada.
+- `MenuConsola` coordina el flujo de las opciones y la lectura validada; `PresentadorConsola` concentra el menú, el formato de detalles y los listados; `Main` inicia la aplicación y gestiona el cierre de la entrada.
 
 ### Indicadores de la rúbrica
 
 1. **Exception y otros errores:** las excepciones representan condiciones detectadas durante la ejecución que pueden capturarse y tratarse. Se diferencian de un error sintáctico, que impide compilar, y de uno lógico, donde el programa compila pero produce un resultado incorrecto.
-2. **Errores lógicos y sintácticos:** ejemplo sintáctico: omitir el punto y coma en una instrucción Java; el compilador no permite generar el programa. Ejemplo lógico: calcular el sueldo líquido sumando los descuentos en vez de restarlos; el programa compila, pero entrega un monto incorrecto.
+2. **Errores lógicos y sintácticos:** ejemplo sintáctico: omitir el punto y coma en una instrucción Java; el compilador no permite generar el programa. Ejemplo lógico: calcular el sueldo líquido sumando los descuentos en vez de restarlos; el programa compila, pero entrega un monto incorrecto. La misma distinción está documentada junto al cálculo en `LiquidacionSueldo`.
 3. **Try/Catch/Finally:** las lecturas numéricas capturan `NumberFormatException`; los validadores y operaciones de negocio utilizan excepciones específicas; `MenuConsola.ejecutarOperacion` emplea `finally` para cerrar cada flujo de operación y volver al menú, mientras `Main` captura el fin de entrada y siempre cierra el `Scanner`.
 4. **Métodos y clases con tareas específicas:** el modelo, la administración de la empresa, las validaciones, el cálculo y la interfaz están separados por responsabilidad.
 5. **Biblioteca estándar de Java:** se importan `Scanner`, `LocalDate`, `DateTimeFormatter`, `ChronoUnit`, `Map`, `LinkedHashMap`, `List`, `BigDecimal`, `RoundingMode`, `Clock` y otras clases.

@@ -6,6 +6,12 @@ import java.math.RoundingMode;
 /**
  * Desglose inmutable de la remuneración líquida.
  * Salud y AFP se calculan sobre el sueldo base, según la fórmula del ejercicio.
+ *
+ * <p>Ejemplo de error lógico: sumar los descuentos al sueldo en lugar de restarlos.
+ * Esa expresión compila, pero produce un sueldo líquido incorrecto.</p>
+ *
+ * <p>Ejemplo de error sintáctico: omitir el punto y coma en una instrucción Java.
+ * El compilador detecta el problema e impide generar el programa.</p>
  */
 public record LiquidacionSueldo(
         int sueldoBase,

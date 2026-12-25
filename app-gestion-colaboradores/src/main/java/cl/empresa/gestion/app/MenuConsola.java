@@ -5,7 +5,6 @@ import cl.empresa.gestion.excepciones.ExcepcionNegocio;
 import cl.empresa.gestion.excepciones.FinEntradaException;
 import cl.empresa.gestion.modelo.Colaborador;
 import cl.empresa.gestion.modelo.Genero;
-import cl.empresa.gestion.modelo.LiquidacionSueldo;
 import cl.empresa.gestion.servicio.Empresa;
 import cl.empresa.gestion.validacion.ValidadorFecha;
 import cl.empresa.gestion.validacion.ValidadorRut;
@@ -13,31 +12,32 @@ import cl.empresa.gestion.validacion.ValidadorTexto;
 import java.io.PrintStream;
 import java.time.Clock;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.Scanner;
 import java.util.function.Function;
 
 /** Presenta el menú, recoge datos y comunica los resultados al usuario. */
 public final class MenuConsola {
-    private static final DateTimeFormatter FORMATO_SALIDA = DateTimeFormatter.ofPattern("dd-MM-uuuu");
+    private static final String MENSAJE_RUT = MENSAJE_RUT;
 
     private final Scanner entrada;
     private final PrintStream salida;
     private final Empresa empresa;
     private final Clock reloj;
+    private final PresentadorConsola presentador;
 
     public MenuConsola(Scanner entrada, PrintStream salida, Empresa empresa, Clock reloj) {
         this.entrada = Objects.requireNonNull(entrada);
         this.salida = Objects.requireNonNull(salida);
         this.empresa = Objects.requireNonNull(empresa);
         this.reloj = Objects.requireNonNull(reloj);
+        this.presentador = new PresentadorConsola(salida);
     }
 
     public void ejecutar() {
         boolean continuar = true;
         while (continuar) {
-            mostrarMenu();
+            presentador.mostrarMenu();
             int opcion = leerOpcion();
 
             switch (opcion) {
@@ -46,24 +46,12 @@ public final class MenuConsola {
                 case 3 -> ejecutarOperacion(this::desactivarColaborador);
                 case 4 -> ejecutarOperacion(this::mostrarEstadoEmpresa);
                 case 5 -> {
-                    salida.println("Saliendo de la aplicación.");
+                    presentador.mostrarSaliendo();
                     continuar = false;
                 }
                 default -> throw new IllegalStateException("La opción fue validada fuera del rango.");
             }
         }
-    }
-
-    private void mostrarMenu() {
-        salida.println();
-        salida.println("==============================================");
-        salida.println("       SISTEMA DE GESTIÓN DE COLABORADORES");
-        salida.println("==============================================");
-        salida.println("1. Ingresar Colaborador");
-        salida.println("2. Ver Colaborador");
-        salida.println("3. Eliminar Colaborador");
-        salida.println("4. Estado de la Empresa");
-        salida.println("5. Salir");
     }
 
     private int leerOpcion() {
@@ -94,14 +82,14 @@ public final class MenuConsola {
         } catch (FinEntradaException excepcion) {
             throw excepcion;
         } catch (ExcepcionNegocio excepcion) {
-            salida.println("No se pudo completar la operación: " + excepcion.getMessage());
+            presentador.mostrarErrorOperacion(excepcion.getMessage());
             operacionFinalizada = true;
         } catch (IllegalArgumentException excepcion) {
-            salida.println("Dato inválido: " + excepcion.getMessage());
+            presentador.mostrarDatoInvalido(excepcion.getMessage());
             operacionFinalizada = true;
         } finally {
             if (operacionFinalizada) {
-                salida.println("Operación finalizada.");
+                presentador.mostrarOperacionFinalizada();
             }
         }
     }
@@ -128,7 +116,7 @@ public final class MenuConsola {
     }
 
     private void ingresarColaborador() {
-        salida.println("\n--- INGRESAR COLABORADOR ---");
+        presentador.mostrarInicioRegistro();
         String rut = leerRutDisponible();
         String nombres = leerTextoObligatorio("Nombre(s): ");
         String apellidoMaterno = leerTextoObligatorio("Apellido materno: ");
@@ -146,81 +134,33 @@ public final class MenuConsola {
                 fechaNacimiento, fechaIngreso, cargo, departamento, sueldoBase
         );
         empresa.registrar(colaborador);
-        salida.println("Colaborador registrado correctamente: " + colaborador.getRut());
+        presentador.mostrarRegistroExitoso(colaborador);
     }
 
     private void verColaborador() {
-        salida.println("\n--- VER COLABORADOR ---");
+        presentador.mostrarInicioConsulta();
         Colaborador colaborador = empresa.buscar(leerRut());
-        imprimirDetalle(colaborador);
+        presentador.mostrarDetalle(colaborador, fechaActual());
     }
 
     private void desactivarColaborador() {
-        salida.println("\n--- ELIMINAR / DESACTIVAR COLABORADOR ---");
+        presentador.mostrarInicioDesactivacion();
         String rut = leerRut();
         boolean desactivado = empresa.desactivar(rut);
         if (!desactivado) {
-            salida.println("El colaborador ya se encuentra inactivo.");
+            presentador.mostrarYaInactivo();
             return;
         }
-        salida.println("Colaborador desactivado. El registro se conserva en la empresa.");
+        presentador.mostrarDesactivado();
     }
 
     private void mostrarEstadoEmpresa() {
-        salida.println("\n--- ESTADO DE LA EMPRESA ---");
-        salida.println("[Colaboradores Activos]");
-        if (empresa.getColaboradoresActivos().isEmpty()) {
-            salida.println("(Sin colaboradores activos)");
-        } else {
-            for (Colaborador colaborador : empresa.getColaboradoresActivos()) {
-                imprimirResumen(colaborador);
-            }
-        }
-
-        salida.println("[Colaboradores Inactivos]");
-        if (empresa.getColaboradoresInactivos().isEmpty()) {
-            salida.println("(Sin colaboradores inactivos)");
-        } else {
-            for (Colaborador colaborador : empresa.getColaboradoresInactivos()) {
-                imprimirResumen(colaborador);
-            }
-        }
-        salida.println("Total de registros: " + empresa.getCantidadTotal());
-    }
-
-    private void imprimirResumen(Colaborador colaborador) {
-        salida.printf(
-                "%s, %d, %s%n",
-                colaborador.getNombres(),
-                colaborador.calcularEdad(fechaActual()),
-                colaborador.getCargo()
+        presentador.mostrarEstadoEmpresa(
+                empresa.getColaboradoresActivos(),
+                empresa.getColaboradoresInactivos(),
+                empresa.getCantidadTotal(),
+                fechaActual()
         );
-    }
-
-    private void imprimirDetalle(Colaborador colaborador) {
-        LiquidacionSueldo liquidacion = colaborador.calcularLiquidacion();
-
-        salida.println();
-        salida.println("RUT: " + colaborador.getRut());
-        salida.println("Nombre: " + colaborador.getNombres() + ", "
-                + colaborador.getApellidoMaterno() + ", "
-                + colaborador.getApellidoPaterno());
-        salida.println("Edad: " + colaborador.calcularEdad(fechaActual()) + " años");
-        salida.println("Género: " + colaborador.getGenero().getEtiqueta());
-        salida.println("Fecha de nacimiento: " + colaborador.getFechaNacimiento().format(FORMATO_SALIDA));
-        salida.println("Fecha de ingreso: " + colaborador.getFechaIngreso().format(FORMATO_SALIDA));
-        salida.println("Cargo: " + colaborador.calcularDiasEnCargo(fechaActual())
-                + " días - " + colaborador.getCargo());
-        salida.println("Departamento: " + colaborador.getDepartamento());
-        salida.println("Estado: " + (colaborador.isActivo() ? "Activo" : "Inactivo"));
-        salida.println("Sueldo Líquido:");
-        salida.println("  Sueldo Base: $" + liquidacion.sueldoBase());
-        salida.println("  Gratificación: $" + liquidacion.gratificacion());
-        salida.println("  Colación: $" + liquidacion.colacion());
-        salida.println("  Locomoción: $" + liquidacion.locomocion());
-        salida.println("  Salud (7%): -$" + liquidacion.descuentoSalud());
-        salida.println("  AFP (10%): -$" + liquidacion.descuentoAfp());
-        salida.println("  TOTAL LÍQUIDO: $" + liquidacion.sueldoLiquido());
     }
 
     private String leerRut() {
