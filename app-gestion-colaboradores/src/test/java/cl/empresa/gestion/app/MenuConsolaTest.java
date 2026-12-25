@@ -55,6 +55,42 @@ class MenuConsolaTest {
     }
 
     @Test
+    void vuelveAPedirFechasQueIncumplenLasReglasDelColaborador() {
+        String datos = String.join("\n",
+                "1",
+                "123456785",
+                "Ana",
+                "Soto",
+                "Pérez",
+                "2",
+                "01-01-2030",
+                "01-01-1990",
+                "01-01-2030",
+                "01-01-1980",
+                "01-01-2020",
+                "Analista",
+                "Tecnología",
+                "1000000",
+                "5",
+                ""
+        );
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        PrintStream salida = new PrintStream(buffer, true, StandardCharsets.UTF_8);
+        Empresa empresa = new Empresa();
+        Clock reloj = Clock.fixed(Instant.parse("2026-12-24T12:00:00Z"), ZoneOffset.UTC);
+        MenuConsola menu = new MenuConsola(new Scanner(datos), salida, empresa, reloj);
+
+        menu.ejecutar();
+
+        String resultado = buffer.toString(StandardCharsets.UTF_8);
+        assertTrue(resultado.contains("La fecha de nacimiento no puede estar en el futuro."));
+        assertTrue(resultado.contains("La fecha de ingreso no puede estar en el futuro."));
+        assertTrue(resultado.contains("La fecha de ingreso no puede ser anterior a la fecha de nacimiento."));
+        assertTrue(resultado.contains("Colaborador registrado correctamente"));
+        assertEquals(1, empresa.getColaboradoresActivos().size());
+    }
+
+    @Test
     void vuelveAPedirLaOpcionCuandoLaEntradaNoEsNumerica() {
         String datos = String.join("\n", "hola", "8", "5", "");
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
