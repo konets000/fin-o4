@@ -119,7 +119,7 @@ class MenuConsolaTest {
                 java.time.LocalDate.of(1985, 2, 3), java.time.LocalDate.of(2010, 4, 5),
                 "Gerente", "Administración", 1_200_000
         ));
-        String datos = String.join("\\n",
+        String datos = String.join("\n",
                 "1",
                 "123456785",
                 "111111111",
@@ -152,7 +152,7 @@ class MenuConsolaTest {
 
     @Test
     void finDeEntradaNoAnunciaUnaOperacionComoFinalizada() {
-        String datos = String.join("\\n", "1", "123456785", "");
+        String datos = String.join("\n", "1", "123456785", "");
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
         PrintStream salida = new PrintStream(buffer, true, StandardCharsets.UTF_8);
         MenuConsola menu = new MenuConsola(
