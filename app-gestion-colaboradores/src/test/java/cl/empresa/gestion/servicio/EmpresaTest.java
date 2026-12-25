@@ -23,7 +23,8 @@ class EmpresaTest {
         empresa.registrar(crearColaborador());
 
         assertEquals(1, empresa.getColaboradoresActivos().size());
-        empresa.desactivar("123456785");
+        assertTrue(empresa.desactivar("123456785"));
+        assertFalse(empresa.desactivar("123456785"));
 
         assertTrue(empresa.getColaboradoresActivos().isEmpty());
         assertEquals(1, empresa.getColaboradoresInactivos().size());
@@ -43,4 +44,17 @@ class EmpresaTest {
         Empresa empresa = new Empresa();
         assertThrows(ColaboradorNoEncontradoException.class, () -> empresa.buscar("123456785"));
     }
+
+    @Test
+    void validaLaDisponibilidadDelRutAntesDeRegistrar() {
+        Empresa empresa = new Empresa();
+        empresa.registrar(crearColaborador());
+
+        assertThrows(
+                ColaboradorDuplicadoException.class,
+                () -> empresa.validarRutDisponible("123456785")
+        );
+        assertDoesNotThrow(() -> empresa.validarRutDisponible("111111111"));
+    }
+
 }

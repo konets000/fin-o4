@@ -2,6 +2,7 @@ package cl.empresa.gestion.modelo;
 
 import cl.empresa.gestion.excepciones.DatoInvalidoException;
 import cl.empresa.gestion.validacion.ValidadorFecha;
+import cl.empresa.gestion.validacion.ValidadorTexto;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Objects;
@@ -35,31 +36,31 @@ public abstract class Persona {
         return nombres;
     }
 
-    public void setNombres(String nombres) {
-        this.nombres = validarTexto(nombres, "El nombre");
+    public final void setNombres(String nombres) {
+        this.nombres = ValidadorTexto.obligatorio(nombres, "El nombre");
     }
 
     public String getApellidoMaterno() {
         return apellidoMaterno;
     }
 
-    public void setApellidoMaterno(String apellidoMaterno) {
-        this.apellidoMaterno = validarTexto(apellidoMaterno, "El apellido materno");
+    public final void setApellidoMaterno(String apellidoMaterno) {
+        this.apellidoMaterno = ValidadorTexto.obligatorio(apellidoMaterno, "El apellido materno");
     }
 
     public String getApellidoPaterno() {
         return apellidoPaterno;
     }
 
-    public void setApellidoPaterno(String apellidoPaterno) {
-        this.apellidoPaterno = validarTexto(apellidoPaterno, "El apellido paterno");
+    public final void setApellidoPaterno(String apellidoPaterno) {
+        this.apellidoPaterno = ValidadorTexto.obligatorio(apellidoPaterno, "El apellido paterno");
     }
 
     public Genero getGenero() {
         return genero;
     }
 
-    public void setGenero(Genero genero) {
+    public final void setGenero(Genero genero) {
         this.genero = Objects.requireNonNull(genero, "El género es obligatorio.");
     }
 
@@ -67,13 +68,9 @@ public abstract class Persona {
         return fechaNacimiento;
     }
 
-    public void setFechaNacimiento(LocalDate fechaNacimiento) {
+    public final void setFechaNacimiento(LocalDate fechaNacimiento) {
         ValidadorFecha.validarFechaNacimiento(fechaNacimiento, LocalDate.now());
         this.fechaNacimiento = fechaNacimiento;
-    }
-
-    public final String getNombreCompleto() {
-        return nombres + " " + apellidoMaterno + " " + apellidoPaterno;
     }
 
     public final int calcularEdad(LocalDate fechaReferencia) {
@@ -87,10 +84,4 @@ public abstract class Persona {
     /** Cada subtipo entrega su identificador en el formato que le corresponde. */
     public abstract String getIdentificador();
 
-    protected static String validarTexto(String texto, String campo) {
-        if (texto == null || texto.isBlank()) {
-            throw new DatoInvalidoException(campo + " es obligatorio.");
-        }
-        return texto.trim().replaceAll("\\s+", " ");
-    }
 }

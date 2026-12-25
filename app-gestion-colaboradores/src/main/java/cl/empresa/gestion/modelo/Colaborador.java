@@ -3,6 +3,7 @@ package cl.empresa.gestion.modelo;
 import cl.empresa.gestion.excepciones.DatoInvalidoException;
 import cl.empresa.gestion.validacion.ValidadorFecha;
 import cl.empresa.gestion.validacion.ValidadorRut;
+import cl.empresa.gestion.validacion.ValidadorTexto;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Objects;
@@ -67,7 +68,7 @@ public final class Colaborador extends Persona {
     }
 
     public void setCargo(String cargo) {
-        this.cargo = validarTexto(cargo, "El cargo");
+        this.cargo = ValidadorTexto.obligatorio(cargo, "El cargo");
     }
 
     public String getDepartamento() {
@@ -75,7 +76,7 @@ public final class Colaborador extends Persona {
     }
 
     public void setDepartamento(String departamento) {
-        this.departamento = validarTexto(departamento, "El departamento");
+        this.departamento = ValidadorTexto.obligatorio(departamento, "El departamento");
     }
 
     public int getSueldoBase() {
