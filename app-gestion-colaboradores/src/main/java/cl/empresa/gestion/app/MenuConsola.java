@@ -18,7 +18,7 @@ import java.util.function.Function;
 
 /** Presenta el menú, recoge datos y comunica los resultados al usuario. */
 public final class MenuConsola {
-    private static final String MENSAJE_RUT = MENSAJE_RUT;
+    private static final String MENSAJE_RUT = "RUT (sin puntos ni guion, con dígito verificador): ";
 
     private final Scanner entrada;
     private final PrintStream salida;
